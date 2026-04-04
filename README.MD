@@ -52,7 +52,7 @@ response:
   }
 ]
 
-## /api/ambulances/move :
+## /api/ambulances/move : (simulates ambulance movement)
 
 curl request - 
 curl -X POST http://localhost:3000/api/ambulances/move \
@@ -73,3 +73,22 @@ response:
     "updatedAt":"2026-04-03T15:00:25.829Z"
     
 }
+
+
+# ALLOCATION ENGINE
+
+## Each hotspot → 1 nearest ambulance
+
+### API - POST /api/allocation/run (Get all hotspots, Get available ambulances, For each hotspot:
+### find nearest ambulance -> assign it -> Mark ambulance → MOVING)
+
+utils/distance.ts - distance calculation - calculates the straight-line distance (in km) between two points on Earth given their latitude/longitude coordinates(uses the Haversine formula)
+
+curl -X POST http://localhost:3000/api/allocation/run
+
+response:
+[
+    {"ambulanceId":"cmniprfmg00001wv5dws5ra0l","hotspot":"Rohini","distance":0},{"ambulanceId":"cmniprfni00041wv5oslv43py","hotspot":"Saket","distance":15.337568422700196}
+]
+
+We prioritize hotspots by risk, then greedily assign the nearest available ambulance to each hotspot using distance calculation, ensuring no ambulance is reused.
