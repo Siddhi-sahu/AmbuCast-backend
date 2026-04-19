@@ -1,5 +1,3 @@
-// time features
-
 export const getTimeData = () => {
   const now = new Date();
 

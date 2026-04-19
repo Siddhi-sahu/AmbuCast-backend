@@ -1,4 +1,3 @@
-// API fetching
 const API_KEY = process.env.OPENWEATHER_API_KEY;
 
 export const getAirData = async (lat: number, lng: number) => {

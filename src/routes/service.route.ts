@@ -3,7 +3,7 @@ import { buildZonePayloads } from "../services/pipeline.js";
 
 const router = express.Router();
 
-router.get("/test-pipeline", async (req, res) => {
+router.get("/pipeline", async (req, res) => {
   try {
     const data = await buildZonePayloads();
     res.json(data);
